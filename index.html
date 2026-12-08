@@ -402,6 +402,34 @@ form{display:grid;gap:30px}
 .ayni,.gecmis,.basvuru,.ayna{--murekkep:var(--kemik)}
 .defter h2 em{font-style:italic}
 
+/* TELEFON (≤640 px) — 08.12.2026, Deniz: "telefon versiyonunu beğenmedim".
+   Açılışta başlık + Esra perdesi ilk ekranda birlikte; perde kenardan kenara. "Aynı hekim"de telefonda yalnız Deniz (Esra açılışta zaten var,
+   arka arkaya iki kez çıkıyordu). Gövde 300 → 400: ince Jost küçük ekranda soluk kalıyordu. */
+.tel{display:none}
+html{background:var(--siyah)}
+@media (max-width:640px){
+  .masa{display:none}.tel{display:inline}
+  body{font-size:16.5px}
+  main :is(p,li){font-weight:400!important}
+  .kahraman .ic{display:grid;grid-template-columns:1fr;row-gap:0;padding-top:28px;padding-bottom:56px}
+  .kahraman .yan{display:contents}
+  .kahraman .ust-etiket{order:1;font-size:11px;letter-spacing:.2em;margin-bottom:18px}
+  .kahraman .ust-etiket::before{width:24px}
+  .kahraman h1{order:2;font-size:19.6vw;line-height:.92;margin:0 0 28px}
+  .kahraman-perde{order:3;margin:0 -20px 30px;gap:12px;width:auto;max-width:none}
+  .kahraman-perde figcaption{margin:0 20px}
+  .kahraman .yan p{order:4;font-size:19px;line-height:1.5;margin:0 0 14px}
+  .kahraman .yan p.kucuk{order:5;font-size:16px;font-weight:400;margin:0 0 30px}
+  .kahraman .dugmeler{order:6;display:grid;grid-template-columns:1fr;gap:10px}
+  .kahraman .dugmeler .dugme{justify-content:center;padding:20px 24px}
+  .ciftler figure+figure{display:none}
+  .ciftler figure .perde{margin:0 -20px;max-width:none;width:auto}
+  .ayni .baslik-sat p{font-size:16px}
+  .adimlar{row-gap:36px}
+  .perde .yon{font-size:10px;padding:7px 10px;top:12px}
+  .perde .yon.sol{left:12px}.perde .yon.sag{right:12px}
+}
+
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -467,7 +495,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           <div class="etiket">Aynı hekim</div>
           <h2>Önlük çıkar, <em class="k">hekim</em> kalır.</h2>
         </div>
-        <p>İki hekim, ikişer kare: biri klinikte, biri klinik dışında. Çizgiyi sürükleyin.</p>
+        <p><span class="masa">İki hekim, ikişer kare</span><span class="tel">Aynı hekim, iki kare</span>: biri klinikte, biri klinik dışında. Çizgiyi sürükleyin.</p>
       </div>
       <div class="ciftler">
         <figure>
